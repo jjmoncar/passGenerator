@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="{{ 'pt-BR' if lang == 'pt_BR' else lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>{{ t.title }}</h1>
+        <p>{{ t.subtitle }}</p>
+      </div>
+      <label class="language">{{ t.language }}
+        <select id="language">
+          <option value="es" {% if lang == 'es' %}selected{% endif %}>Español</option>
+          <option value="pt_BR" {% if lang == 'pt_BR' %}selected{% endif %}>Português (BR)</option>
+          <option value="en" {% if lang == 'en' %}selected{% endif %}>English</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title" class="sr-only">{{ t.character_types }}</h2>
+      <div class="form-grid">
+        <label>{{ t.count }}<input id="count" type="number" min="1" max="50" value="5"></label>
+        <label>{{ t.length }}<input id="length" type="number" min="8" max="64" value="16"></label>
+        <label>{{ t.method }}
+          <select id="method">
+            <option value="automatico">{{ t.methods.automatico }}</option>
+            <option value="aleatoria">{{ t.methods.aleatoria }}</option>
+            <option value="frase">{{ t.methods.frase }}</option>
+            <option value="pronunciable">{{ t.methods.pronunciable }}</option>
+            <option value="pin">{{ t.methods.pin }}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="recommendation">{{ t.recommendation }}</div>
+
+      <fieldset>
+        <legend>{{ t.presets }}</legend>
+        <div class="presets">
+          <button type="button" data-preset="upper">{{ t.preset_upper }}</button>
+          <button type="button" data-preset="lower">{{ t.preset_lower }}</button>
+          <button type="button" data-preset="letters">{{ t.preset_letters }}</button>
+          <button type="button" data-preset="alphanumeric">{{ t.preset_alphanumeric }}</button>
+          <button type="button" data-preset="all" class="recommended">{{ t.preset_all }}</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{{ t.character_types }}</legend>
+        <div class="checkboxes">
+          <label><input type="checkbox" name="charset" value="upper" checked> {{ t.upper }}</label>
+          <label><input type="checkbox" name="charset" value="lower" checked> {{ t.lower }}</label>
+          <label><input type="checkbox" name="charset" value="digits" checked> {{ t.digits }}</label>
+          <label><input type="checkbox" name="charset" value="symbols" checked> {{ t.symbols }}</label>
+        </div>
+      </fieldset>
+
+      <label class="exclude"><input id="exclude" type="checkbox"> {{ t.exclude }}</label>
+      <div id="length-warning" class="warning" hidden>{{ t.short_warning }}</div>
+      <div id="case-warning" class="warning" hidden>{{ t.single_case_warning }}</div>
+      <div id="pin-warning" class="warning" hidden>{{ t.pin_warning }}</div>
+      <button id="generate" class="primary">{{ t.generate }}</button>
+    </section>
+
+    <section id="results-section" class="panel" hidden>
+      <div class="results-header">
+        <h2>{{ t.results }}</h2>
+        <div>
+          <button id="copy-all" type="button">{{ t.copy_all }}</button>
+          <button id="download" type="button">{{ t.download }}</button>
+        </div>
+      </div>
+      <div id="results"></div>
+      <p class="disclaimer">{{ t.disclaimer }}</p>
+    </section>
+
+    <footer>
+      <p>{{ t.privacy }}</p>
+      <p class="clipboard-note">{{ t.clear_clipboard }}</p>
+    </footer>
+  </main>
+  <script>
+    window.APP_LANGUAGE = {{ lang | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
